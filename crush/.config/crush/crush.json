@@ -11,13 +11,12 @@
   "providers": {
     "llama.cpp": {
       "name": "shp",
-      "base_url": "http://192.168.5.83:8080/v1/",
+      "base_url": "http://192.168.5.83:11434/v1/",
       "type": "openai",
       "models": [
         {
-          "id": "unsloth/gemma-4-26B-A4B-it-GGUF:UD-IQ4_XS",
-          "name": "gemma-4-26B-A4B-it-GGUF",
-          "context_window": 32768,
+          "id": "Qwen3.6-35B-A3B",
+          "context_window": 64768,
           "default_max_tokens": 16384,
           "can_reason": true,
           "supports_attachments": true
@@ -29,7 +28,7 @@
     "go": {
       "command": "gopls",
       "env": {
-        "GOTOOLCHAIN": "go1.26.2"
+        "GOTOOLCHAIN": "go1.26.3"
       }
     },
     "biome": {

@@ -1,4 +1,4 @@
-DOTFILE_PACKAGES = root ssh vscode opencode crush zed
+DOTFILE_PACKAGES = root ssh vscode opencode crush zed pi
 
 .PHONY: default
 default: apply

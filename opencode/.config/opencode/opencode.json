@@ -56,12 +56,12 @@
       "name": "llama",
       "npm": "@ai-sdk/openai-compatible",
       "options": {
-        "baseURL": "http://192.168.5.83:8080/v1",
+        "baseURL": "http://192.168.5.83:11434/v1",
         "apiKey": ""
       },
       "models": {
-        "gemma-4:26b-a4b": {
-          "contextWindow": 64000,
+        "Qwen3.6-35B-A3B": {
+          "contextWindow": 64768,
           "tool_call": true,
           "reasoning": true
         }
