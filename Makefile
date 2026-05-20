@@ -1,14 +1,14 @@
-DOTFILE_PACKAGES = root ssh vscode opencode crush
+DOTFILE_PACKAGES = root ssh vscode opencode crush zed
 
 .PHONY: default
-default: ansible
+default: apply
 
 .PHONY: install-ansible
 install-ansible:
 	python3 -m pip install --user ansible
 
-.PHONY: sh
-sh:
+.PHONY: apply
+apply:
 	./apply.sh
 
 .PHONY: ansible
@@ -21,4 +21,4 @@ homebrew:
 
 .PHONY: dotfiles
 dotfiles:
-	stow --verbose --target ~ --restow $(DOTFILE_PACKAGES)
+	stow --verbose --target $(HOME) --restow $(DOTFILE_PACKAGES)
