@@ -2,8 +2,6 @@
 
 set -eu
 
-make dotfiles
-
 install_pkgs() {
   local packages=("$@")
   local to_install=()
@@ -21,7 +19,9 @@ install_pkgs() {
 }
 
 
-install_pkgs less zsh git mc curl wget tmux jq
+install_pkgs openssh-server make stow less zsh git mc curl wget tmux jq unzip
+
+make dotfiles
 
 # Install tmux tpm if it's missed
 TPM_PATH=~/.tmux/plugins/tpm

@@ -55,3 +55,4 @@ PROMPT_COMMAND=set_bash_prompt
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 . "$HOME/.local/bin/env"
+. "$HOME/.cargo/env"
