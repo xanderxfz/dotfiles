@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "opensec-pi-fff": "0.11.0",
+    "opensec-pi-subagents": "0.20.9",
+    "opensec-pi-todo": "2.13.1",
+    "pi-extensions": "/mnt/ssd/git/dotfiles/pi/.pi/agent/npm"
+  }
+}
