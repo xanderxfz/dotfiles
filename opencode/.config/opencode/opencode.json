@@ -33,12 +33,19 @@
     "chrome-devtools": {
       "type": "local",
       "enabled": false,
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest"]
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
     },
     "playwright": {
       "type": "local",
       "enabled": false,
-      "command": ["bunx", "@playwright/mcp@latest"]
+      "command": [
+        "bunx",
+        "@playwright/mcp@latest"
+      ]
     },
     "context7": {
       "type": "remote",
@@ -49,6 +56,13 @@
       "type": "remote",
       "enabled": false,
       "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,get_code_context_exa,crawling_exa,company_research_exa,linkedin_search_exa,deep_researcher_start,deep_researcher_check"
+    },
+    "trail": {
+      "type": "local",
+      "command": [
+        "trail",
+        "mcp"
+      ]
     }
   },
   "provider": {

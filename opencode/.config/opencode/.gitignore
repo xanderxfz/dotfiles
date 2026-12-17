@@ -2,3 +2,5 @@
 !.gitignore
 !opencode.json
 !tui.json
+!agents/
+!agents/*.md
