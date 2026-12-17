@@ -30,11 +30,14 @@ else
 fi
 
 
-# Get the latest download URL
-URL=$(wget -qO- "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest" | \
-  jq -r --arg PATTERN "$ARCH_PATTERN" '.assets[] | select(.name | contains($PATTERN)) | .browser_download_url')
+# Get the newest release that contains the matching asset.
+# /releases/latest can point to a release without build assets (e.g. v1.2.0),
+# so search the recent releases list instead.
+URL=$(wget -qO- "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=30" | \
+  jq -r --arg PATTERN "$ARCH_PATTERN" \
+  '[.[] | .assets[] | select(.name | contains($PATTERN)) | .browser_download_url][0] // empty')
 
-if [[ -z "$URL" || "$URL" == "null" ]]; then
+if [[ -z "$URL" ]]; then
     echo "Error: Could not find a release for $ARCH_PATTERN"
     exit 1
 fi
