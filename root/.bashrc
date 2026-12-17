@@ -56,3 +56,8 @@ PROMPT_COMMAND=set_bash_prompt
 
 . "$HOME/.local/bin/env"
 . "$HOME/.cargo/env"
+
+# Added by jcode installer
+export PATH="/home/xanderxfz/.local/bin:$PATH"
+
+. "$HOME/.config/laravel-cli/env.sh"

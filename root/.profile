@@ -31,3 +31,8 @@ export KUBECONFIG=~/.kube/config
 export PATH="$HOME/bin/:$HOME/.local/bin/:$HOME/.npm/bin:/usr/local/sbin:$PATH"
 
 . "$HOME/.local/bin/env"
+
+# Added by jcode installer
+export PATH="/home/xanderxfz/.local/bin:$PATH"
+
+. "$HOME/.config/laravel-cli/env.sh"
