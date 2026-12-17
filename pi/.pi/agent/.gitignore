@@ -1,2 +1,5 @@
-bin
-sessions
+models-store.json
+bin/
+sessions/
+cache/
+**/*.lock

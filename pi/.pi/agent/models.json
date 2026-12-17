@@ -1,0 +1,22 @@
+{
+  "providers": {
+    "local-llama": {
+      "baseUrl": "http://localhost:11434/v1",
+      "api": "openai-completions",
+      "apiKey": "$LLAMACPP_API_KEY",
+      "models": [
+        { "id": "Sharp-Spark-X2.6-4B", "input": ["text"], "contextWindow": 131072 },
+        { "id": "Sharp-MiniCPM5-2B", "input": ["text"], "contextWindow": 131072 },
+        { "id": "Qwen3.8-35B-A3B-custom", "input": ["text"], "contextWindow": 64768 }
+      ]
+    },
+    "srv-strata": {
+      "baseUrl": "http://192.168.5.83:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "$STRATA_API_KEY",
+      "models": [
+        { "id": "qwen3.8-flash-next-iq3_xxs", "input": ["text"], "contextWindow": 64768 }
+      ]
+    }
+  }
+}
