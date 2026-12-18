@@ -17,6 +17,28 @@ log_info() {
     echo -e "${BLUE}[INFO]${NC} $1"
 }
 
+check_command() {
+    if ! command -v "$1" >/dev/null 2>&1; then
+        echo "Error: required command '$1' not found." >&2
+        exit 1
+    fi
+}
+
+check_file() {
+    if [[ ! -f "$1" ]]; then
+        echo "Error: required file '$1' not found." >&2
+        exit 1
+    fi
+}
+
+for cmd in sudo systemctl getent groupadd useradd usermod id grep; do
+    check_command "$cmd"
+done
+
+check_file "llama.ini"
+check_file "update_llama.sh"
+check_file "etc/systemd/system/llama-server.service"
+
 log_info "--- Starting llama.cpp System Installation ---"
 
 # Create Group if it doesn't exist
@@ -27,14 +49,25 @@ else
     log_info "Group ${GREEN}$L_GROUP${NC} already exists."
 fi
 
-# Create User if it doesn't exist and add to video/render groups for GPU access
+# Create User if it doesn't exist
 if ! id -u "$L_USER" >/dev/null 2>&1; then
     log_info "Creating system user ${GREEN}$L_USER${NC}..."
     sudo useradd -r -g "$L_GROUP" -s /bin/false "$L_USER"
-    sudo usermod -aG render,video "$L_USER" 2>/dev/null || echo "Warning: Could not add to GPU groups."
 else
     log_info "User ${GREEN}$L_USER${NC} already exists."
 fi
+
+# Ensure user is in video/render groups for GPU access
+for grp in render video; do
+    if getent group "$grp" >/dev/null; then
+        if ! id -nG "$L_USER" | grep -qw "$grp"; then
+            log_info "Adding ${GREEN}$L_USER${NC} to group ${GREEN}$grp${NC}..."
+            sudo usermod -aG "$grp" "$L_USER"
+        fi
+    else
+        log_info "Warning: group ${GREEN}$grp${NC} does not exist, skipping."
+    fi
+done
 
 # Add current user to Group llamauser
 if ! id -nG "$USER" | grep -qw "$L_GROUP"; then
@@ -62,12 +95,21 @@ log_info "Successfully copied ${GREEN}llama-server.service${NC} to ${GREEN}/etc/
 
 
 # Fix Permissions
-log_info "Setting ownership of ${GREEN}$TARGET_DIR${NC} to ${GREEN}$L_USER${NC}"
-sudo chown -R "$L_USER":"$L_GROUP" "$TARGET_DIR"
+# Keep binaries and config root-owned; only models are writable by the service user
+log_info "Setting ownership and permissions for ${GREEN}$TARGET_DIR${NC}..."
+sudo chown root:root "$TARGET_DIR"
+sudo chown -R root:root "$TARGET_DIR/bin"
+sudo chown root:root "$TARGET_DIR/llama.ini"
+sudo chmod 755 "$TARGET_DIR" "$TARGET_DIR/bin"
+sudo chmod 644 "$TARGET_DIR/llama.ini"
+sudo chown -R "$L_USER":"$L_GROUP" "$TARGET_DIR/models"
 
 # Initialize Systemd
 log_info "Reloading systemd daemon..."
 sudo systemctl daemon-reload
+
+log_info "Enabling ${GREEN}llama-server.service${NC}..."
+sudo systemctl enable llama-server
 
 
 log_info "-----------------------------------------------"
@@ -75,5 +117,5 @@ log_info "Installation Complete!"
 log_info "Next steps:"
 log_info "1. Run: ${GREEN}~/bin/update_llama.sh${NC} (to download the latest binaries)"
 log_info "2. Place your GGUF model in ${GREEN}$TARGET_DIR/models/${NC} if needed"
-log_info "3. Run: ${GREEN}sudo systemctl enable --now llama-server${NC}"
+log_info "3. Run: ${GREEN}sudo systemctl start llama-server${NC} (service is already enabled at boot)"
 log_info "-----------------------------------------------"

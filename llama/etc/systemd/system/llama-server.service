@@ -2,6 +2,12 @@
 Description=llama.cpp server
 After=network.target
 
+[Service]
+Type=simple
+User=llamauser
+Group=llamauser
+SupplementaryGroups=render video
+
 # Standard Resource Controls
 MemoryHigh=70%
 MemoryMax=85%
@@ -10,11 +16,6 @@ MemoryMax=85%
 OOMScoreAdjust=-500
 ManagedOOMPreference=avoid
 
-[Service]
-Type=simple
-User=llamauser
-Group=llamauser
-SupplementaryGroups=render video
 WorkingDirectory=/opt/llama.cpp
 ExecStart=/opt/llama.cpp/bin/llama-server \
   --models-max 1 \
