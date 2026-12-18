@@ -4,6 +4,9 @@
 # Exit immediately if a command exits with a non-zero status
 set -e
 
+# Ensure sbin directories are in PATH so admin commands (groupadd, useradd, etc.) are found
+export PATH="/usr/local/sbin:/usr/sbin:/sbin:$PATH"
+
 L_USER="llamauser"
 L_GROUP="llamauser"
 TARGET_DIR="/opt/llama.cpp"
