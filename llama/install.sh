@@ -96,6 +96,12 @@ log_info "Successfully copied ${GREEN}update_llama.sh${NC} to ${GREEN}$BIN_DIR${
 sudo cp etc/systemd/system/llama-server.service /etc/systemd/system/
 log_info "Successfully copied ${GREEN}llama-server.service${NC} to ${GREEN}/etc/systemd/system/${NC}"
 
+ARCH_RAW=$(uname -m)
+if [[ "$ARCH_RAW" == "aarch64" ]]; then
+    sudo cp etc/systemd/system/cpu-performance.service /etc/systemd/system/
+    log_info "Successfully copied ${GREEN}cpu-performance.service${NC} to ${GREEN}/etc/systemd/system/${NC}"
+fi
+
 
 # Fix Permissions
 # Keep binaries and config root-owned; only models are writable by the service user
@@ -113,6 +119,11 @@ sudo systemctl daemon-reload
 
 log_info "Enabling ${GREEN}llama-server.service${NC}..."
 sudo systemctl enable llama-server
+
+if [[ "$ARCH_RAW" == "aarch64" ]]; then
+    log_info "Enabling ${GREEN}cpu-performance.service${NC}..."
+    sudo systemctl enable cpu-performance.service
+fi
 
 
 log_info "-----------------------------------------------"

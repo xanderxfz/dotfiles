@@ -32,6 +32,8 @@ ExecStart=/opt/llama.cpp/bin/llama-server \
 Environment="HF_HOME=/opt/llama.cpp/models/"
 Environment="HF_HUB_CACHE=/opt/llama.cpp/models/"
 Environment="XDG_CACHE_HOME=/opt/llama.cpp/models/"
+# Pin to the 4 big cores (Cortex-A76, CPUs 4-7)
+CPUAffinity=4-7
 Restart=on-failure
 RestartSec=5
 

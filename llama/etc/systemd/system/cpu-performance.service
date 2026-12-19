@@ -1,0 +1,12 @@
+[Unit]
+Description=Performance cpufreq governor for big CPU cores (4-7)
+After=local-fs.target
+Before=llama-server.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for g in /sys/bus/cpu/devices/cpu[4-7]/cpufreq/scaling_governor; do [ -w "$g" ] && echo performance > "$g"; done'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

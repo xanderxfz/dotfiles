@@ -19,3 +19,5 @@
 	sort = -committerdate
 [init]
 	defaultBranch = main
+[safe]
+	directory = /opt/rknpu-rk3588
