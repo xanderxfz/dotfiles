@@ -1,5 +1,6 @@
-.zshenv
 .git-credentials
+
+*.local
 
 *.bak
 *.tmp
